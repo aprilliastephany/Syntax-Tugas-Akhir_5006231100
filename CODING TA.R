@@ -2584,27 +2584,6 @@ tabel_premi <- do.call(rbind, lapply(names(klaim_simulasi), function(s) {
 }))
 print(tabel_premi, digits = 4)
 
-# Tabel premi per minggu (156 minggu), semua skenario, perusahaan, dan rho
-tabel_premi_mingguan <- do.call(rbind, lapply(names(premi_mingguan), function(s) {
-  s_premi <- if (sumber_premi == "per_skenario") s else sumber_premi
-  do.call(rbind, lapply(names(premi_mingguan[[s]]), function(p) {
-    data.frame(
-      Skenario   = s,
-      Perusahaan = p,
-      Minggu     = EY_mingguan[[s_premi]][[p]]$Minggu,
-      EY_juta    = EY_mingguan[[s_premi]][[p]]$EY / 1e6,
-      Premi_rho_15 = premi_mingguan[[s]][[p]][["rho_0.15"]] / 1e6,
-      Premi_rho_20 = premi_mingguan[[s]][[p]][["rho_0.2"]] / 1e6
-    )
-  }))
-}))
-
-folder <- "D:/1. Tugas Akhir/Data"
-save(
-  tabel_premi_mingguan,
-  file = file.path(folder, "Tabel Premi Mingguan.RData")
-)
-
 # ------------------------------------------------------------
 # E. STEP 17: net loss X_ij = Y_ij - Z_i
 # ------------------------------------------------------------
